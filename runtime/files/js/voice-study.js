@@ -131,6 +131,45 @@
   let reviewed = 0;
   let reviewSeen = new Set();
   let lastReply = '';
+  const voicePack = document.getElementById('voicePackSettings');
+  const voicePackStatus = document.getElementById('voicePackStatus');
+  const voicePackDownload = document.getElementById('voicePackDownload');
+  const voicePackSelect = document.getElementById('voicePackSelect');
+  const voicePackChoice = document.getElementById('voicePackChoice');
+  const supportsVoicePack = nativeHasCapability('natural-voice-pack-v1') &&
+    typeof bridge?.voicePackStatus === 'function';
+  let voicePackTimer;
+  if (supportsVoicePack) {
+    voicePack.hidden = false;
+    voicePackDownload.addEventListener('click', () => {
+      voicePackDownload.disabled = true;
+      bridge.voicePackDownload();
+      voicePackStatus.textContent = 'Starting voice pack download…';
+    });
+    voicePackSelect.addEventListener('change', () =>
+      bridge.voicePackSelect(Number(voicePackSelect.value)));
+  }
+
+  function refreshVoicePack() {
+    if (!supportsVoicePack) return;
+    try {
+      const pack = JSON.parse(bridge.voicePackStatus());
+      const ready = pack.state === 'ready';
+      voicePackDownload.hidden = ready;
+      voicePackDownload.disabled = pack.state !== 'available';
+      voicePackChoice.hidden = !ready;
+      if (ready) voicePackSelect.value = String(pack.voice);
+      if (pack.state === 'downloading') voicePackStatus.textContent = `Downloading… ${pack.progress}%`;
+      else if (pack.state === 'waiting') voicePackStatus.textContent = `Waiting for connection · ${pack.progress}%`;
+      else if (pack.state === 'installing') voicePackStatus.textContent = 'Verifying and preparing the voices…';
+      else voicePackStatus.textContent = pack.message || (ready
+        ? 'Both voices are available offline.'
+        : 'Optional English and Arabic voices. The download can continue in the background.');
+    } catch (_) {
+      voicePackStatus.textContent = 'The voice pack is unavailable right now.';
+    }
+  }
+
   let recording = false;
   let busy = false;
   let requestId = 0;
@@ -388,9 +427,14 @@
     status.textContent = native ? '' : 'Type a question. The microphone needs the Android voice update.';
     refreshControls();
     dialog.showModal();
+    if (supportsVoicePack) {
+      refreshVoicePack();
+      voicePackTimer = setInterval(refreshVoicePack, 1400);
+    }
   });
   document.getElementById('voiceStudyClose').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
+    clearInterval(voicePackTimer);
     requestId++;
     recording = false;
     busy = false;

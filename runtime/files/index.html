@@ -87,6 +87,19 @@
     <button id="voiceStudyRecord" type="button" aria-pressed="false" hidden>Tap to speak</button>
   </div>
   <p id="voiceStudyLiveHint" class="note" hidden>Say “review”, “Arabic”, “repeat”, or ask about a lesson. Say “wait” to pause between replies.</p>
+  <details id="voicePackSettings" class="panel" hidden>
+    <summary>Speaking voice</summary>
+    <p id="voicePackStatus" class="note" role="status"></p>
+    <button id="voicePackDownload" type="button">Download natural voices · 129 MB</button>
+    <label id="voicePackChoice" hidden>
+      Voice
+      <select id="voicePackSelect">
+        <option value="0">Natural voice 1</option>
+        <option value="5">Natural voice 2</option>
+        <option value="-1">Android voice</option>
+      </select>
+    </label>
+  </details>
   <form id="voiceStudyForm">
     <label for="voiceStudyQuestion">Your question</label>
     <textarea id="voiceStudyQuestion" dir="auto" maxlength="250" rows="2" required></textarea>
