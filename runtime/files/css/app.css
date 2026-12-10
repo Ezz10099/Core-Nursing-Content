@@ -162,3 +162,15 @@ body.reading-view .readiness-shortcut{display:none}
 
 /* Compact home navigation; study and exam records remain independent. */
 .home-library-links{display:grid;gap:8px;margin:16px 0}.home-library-links button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:14px 16px;gap:5px;width:100%}.home-library-links small{color:var(--muted);font-size:12px}.home-more{margin:16px 0}.home-more summary{padding:12px 0;cursor:pointer}.home-more .home-search{margin-top:10px}#home .next-actions{margin-top:8px}#home .next-actions h1{font-size:22px}#home #dueExamsHome{padding:8px 0;background:transparent;border:0}#home #dueExamsHome button{width:100%}#home .continue-item{min-height:48px}#home .footnote{margin-top:14px}
+
+.voice-study-entry{margin:0 0 12px}
+.voice-study{box-sizing:border-box;margin:auto;width:min(100% - 24px,580px);max-height:85vh;height:auto;overflow:auto;color:var(--text,#edf4fa);background:var(--surface)}
+.voice-study::backdrop{background:#08111ac7}
+.voice-study-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.voice-study-header h2{margin:0}
+.voice-study form{display:grid;gap:8px;margin-top:8px}
+.voice-study textarea{box-sizing:border-box;width:100%;font:inherit;color:inherit;background:var(--bg,#101926);border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical}
+.voice-study [hidden]{display:none!important}
+.voice-study-result{display:block;margin:10px 0}
+.voice-study-result h3{margin:0}
+.voice-study-passage{white-space:pre-line;overflow-wrap:anywhere}
