@@ -82,8 +82,11 @@
   </header>
   <div class="tools">
     <button id="voiceStudySetup" type="button" hidden>Download voice model · 32 MB</button>
+    <button id="voiceStudyLive" class="primary" type="button" hidden>Start live tutor</button>
+    <button id="voiceStudyReview" type="button" hidden>Review missed questions</button>
     <button id="voiceStudyRecord" type="button" aria-pressed="false" hidden>Tap to speak</button>
   </div>
+  <p id="voiceStudyLiveHint" class="note" hidden>Say “review”, “Arabic”, “repeat”, or ask about a lesson. Say “wait” to pause between replies.</p>
   <form id="voiceStudyForm">
     <label for="voiceStudyQuestion">Your question</label>
     <textarea id="voiceStudyQuestion" dir="auto" maxlength="250" rows="2" required></textarea>
